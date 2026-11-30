@@ -1,0 +1,1008 @@
+{
+  "rule_version": "2.3.0",
+  "subject_id": "fictional-demo-001",
+  "as_of": "2026-11-30",
+  "input_digest": "b9f349fc694bede6873f0c7b24683bb47a42a291c84e17c732938d41dcb1951c",
+  "engine_version": "2.3.0",
+  "data_version": "iztro-2.6.2-major-brightness",
+  "audit_seal": {
+    "tier": "L1",
+    "badge": "初审回执 · 离线排盘口径",
+    "description": "基于本地排盘引擎直出完整六维初审；若遇晚子时、交节气或需核对细盘杂曜，可补发测测截图升至终审。",
+    "requested_tier": "L1",
+    "missing_check_ids": [],
+    "missing_local_check_ids": [],
+    "missing_dual_check_ids": [
+      "D1B1",
+      "D1B2",
+      "D1Z1",
+      "D1Z2",
+      "D2B1",
+      "D2B2",
+      "D2Z1",
+      "D2Z2",
+      "D3B1",
+      "D3B2",
+      "D3Z1",
+      "D3Z2",
+      "D4B1",
+      "D4B2",
+      "D4Z1",
+      "D4Z2",
+      "D5B1",
+      "D5B2",
+      "D5Z1",
+      "D5Z2",
+      "D6B1",
+      "D6B2",
+      "D6Z1",
+      "D6Z2"
+    ],
+    "boundary_flags": [
+      "late_zi_hour",
+      "lunar_leap_month"
+    ]
+  },
+  "conventions": {
+    "chart_source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+    "calendar": "公历",
+    "timezone": "Asia/Shanghai",
+    "birth_time_known": true,
+    "day_boundary": "晚子时：日柱按次日，年月柱按真实时刻定节气",
+    "ziwei_year_boundary": "立春换年（流年地支按 (year-4)%12）",
+    "audit_tier": "L1",
+    "brightness_table": "iztro-2.6.2-major-brightness"
+  },
+  "evidence": {
+    "AUTO-D1B1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D1B1",
+      "value": "月支午，水未同时满足透干且有根（藏而不透记中性）",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D1B1",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D1B2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D1B2",
+      "value": "七杀未透干，两条件均假",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D1B2",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D1Z1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D1Z1",
+      "value": "命财官迁四宫内：府相辅弼合计0颗（阈值2），六煞2颗（阈值3）",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D1Z1",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D1Z2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D1Z2",
+      "value": "官禄+财帛两宫内：本命化禄无，本命化忌无",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D1Z2",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D2B1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D2B1",
+      "value": "天干五合0组（阈值1），四冲0组",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D2B1",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D2B2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D2B2",
+      "value": "地支三合/三会0组，六冲2个，刑事件0个（负向阈值合计2）",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D2B2",
+      "positive": false,
+      "negative": true
+    },
+    "AUTO-D2Z1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D2Z1",
+      "value": "命身福德去重集合（2宫）内：化科/化禄有，化忌无",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D2Z1",
+      "positive": true,
+      "negative": false
+    },
+    "AUTO-D2Z2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D2Z2",
+      "value": "命身福德去重集合（2宫）内六煞0颗（正向要求0，负向阈值2）",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D2Z2",
+      "positive": true,
+      "negative": false
+    },
+    "AUTO-D3B1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D3B1",
+      "value": "食伤透干=否、食伤根支2处，偏印透干=0个（食伤未透干）",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D3B1",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D3B2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D3B2",
+      "value": "天乙贵人共1柱（月柱(午)），其中不受六冲0柱",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D3B2",
+      "positive": false,
+      "negative": true
+    },
+    "AUTO-D3Z1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D3Z1",
+      "value": "命财官迁四宫内援助星位0个（无；阈值2）；迁移化忌=否",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D3Z1",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D3Z2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D3Z2",
+      "value": "魁钺辅弼化科星分布于4个不同宫位（正向阈值3）",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D3Z2",
+      "positive": true,
+      "negative": false
+    },
+    "AUTO-D4B1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D4B1",
+      "value": "与日主同五行的根支1个（年柱）（阈值2/0）",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D4B1",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D4B2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D4B2",
+      "value": "除日干外印/比劫2个（年柱:辛比肩、时柱:戊正印）（阈值2/0）",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D4B2",
+      "positive": true,
+      "negative": false
+    },
+    "AUTO-D4Z1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D4Z1",
+      "value": "命身主星状态：巨门旺",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D4Z1",
+      "positive": true,
+      "negative": false
+    },
+    "AUTO-D4Z2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D4Z2",
+      "value": "命身集合内化权/化科无，化忌无",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D4Z2",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D5B1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D5B1",
+      "value": "无食伤透干，两条件均假",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D5B1",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D5B2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D5B2",
+      "value": "文昌贵人在子，不受六冲无",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D5B2",
+      "positive": false,
+      "negative": true
+    },
+    "AUTO-D5Z1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D5Z1",
+      "value": "命身福德集合（2宫）内昌曲无，昌曲化忌=否",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D5Z1",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D5Z2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D5Z2",
+      "value": "命身福德迁移内日月状态：太阳陷",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D5Z2",
+      "positive": false,
+      "negative": true
+    },
+    "AUTO-D6B1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D6B1",
+      "value": "食神透干=否、食伤同五行根支2处，偏印透干=否",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D6B1",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D6B2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D6B2",
+      "value": "官杀透干0个，食伤透而有根=否，印透而有根=是",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D6B2",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D6Z1": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D6Z1",
+      "value": "福德宫（未）星曜：天梁、左辅、右弼；紧绷星0颗（阈值2）",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D6Z1",
+      "positive": false,
+      "negative": false
+    },
+    "AUTO-D6Z2": {
+      "source": "paipan.py (paipan-v2.3.0) L1 离线排盘初审",
+      "locator": "D6Z2",
+      "value": "福德宫化禄/化科无，化忌无",
+      "verified": true,
+      "origin": "local",
+      "source_id": "luckaudit-offline",
+      "check_id": "D6Z2",
+      "positive": false,
+      "negative": false
+    }
+  },
+  "checks": {
+    "D1B1": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D1B1"
+      ],
+      "reason": "月支午，水未同时满足透干且有根（藏而不透记中性）",
+      "blocked_by": []
+    },
+    "D1B2": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D1B2"
+      ],
+      "reason": "七杀未透干，两条件均假",
+      "blocked_by": []
+    },
+    "D1Z1": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D1Z1"
+      ],
+      "reason": "命财官迁四宫内：府相辅弼合计0颗（阈值2），六煞2颗（阈值3）",
+      "blocked_by": []
+    },
+    "D1Z2": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D1Z2"
+      ],
+      "reason": "官禄+财帛两宫内：本命化禄无，本命化忌无",
+      "blocked_by": []
+    },
+    "D2B1": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D2B1"
+      ],
+      "reason": "天干五合0组（阈值1），四冲0组",
+      "blocked_by": []
+    },
+    "D2B2": {
+      "positive": false,
+      "negative": true,
+      "data_conflict": false,
+      "value": -1,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D2B2"
+      ],
+      "reason": "地支三合/三会0组，六冲2个，刑事件0个（负向阈值合计2）",
+      "blocked_by": []
+    },
+    "D2Z1": {
+      "positive": true,
+      "negative": false,
+      "data_conflict": false,
+      "value": 1,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D2Z1"
+      ],
+      "reason": "命身福德去重集合（2宫）内：化科/化禄有，化忌无",
+      "blocked_by": []
+    },
+    "D2Z2": {
+      "positive": true,
+      "negative": false,
+      "data_conflict": false,
+      "value": 1,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D2Z2"
+      ],
+      "reason": "命身福德去重集合（2宫）内六煞0颗（正向要求0，负向阈值2）",
+      "blocked_by": []
+    },
+    "D3B1": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D3B1"
+      ],
+      "reason": "食伤透干=否、食伤根支2处，偏印透干=0个（食伤未透干）",
+      "blocked_by": []
+    },
+    "D3B2": {
+      "positive": false,
+      "negative": true,
+      "data_conflict": false,
+      "value": -1,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D3B2"
+      ],
+      "reason": "天乙贵人共1柱（月柱(午)），其中不受六冲0柱",
+      "blocked_by": []
+    },
+    "D3Z1": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D3Z1"
+      ],
+      "reason": "命财官迁四宫内援助星位0个（无；阈值2）；迁移化忌=否",
+      "blocked_by": []
+    },
+    "D3Z2": {
+      "positive": true,
+      "negative": false,
+      "data_conflict": false,
+      "value": 1,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D3Z2"
+      ],
+      "reason": "魁钺辅弼化科星分布于4个不同宫位（正向阈值3）",
+      "blocked_by": []
+    },
+    "D4B1": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D4B1"
+      ],
+      "reason": "与日主同五行的根支1个（年柱）（阈值2/0）",
+      "blocked_by": []
+    },
+    "D4B2": {
+      "positive": true,
+      "negative": false,
+      "data_conflict": false,
+      "value": 1,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D4B2"
+      ],
+      "reason": "除日干外印/比劫2个（年柱:辛比肩、时柱:戊正印）（阈值2/0）",
+      "blocked_by": []
+    },
+    "D4Z1": {
+      "positive": true,
+      "negative": false,
+      "data_conflict": false,
+      "value": 1,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D4Z1"
+      ],
+      "reason": "命身主星状态：巨门旺",
+      "blocked_by": []
+    },
+    "D4Z2": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D4Z2"
+      ],
+      "reason": "命身集合内化权/化科无，化忌无",
+      "blocked_by": []
+    },
+    "D5B1": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D5B1"
+      ],
+      "reason": "无食伤透干，两条件均假",
+      "blocked_by": []
+    },
+    "D5B2": {
+      "positive": false,
+      "negative": true,
+      "data_conflict": false,
+      "value": -1,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D5B2"
+      ],
+      "reason": "文昌贵人在子，不受六冲无",
+      "blocked_by": []
+    },
+    "D5Z1": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D5Z1"
+      ],
+      "reason": "命身福德集合（2宫）内昌曲无，昌曲化忌=否",
+      "blocked_by": []
+    },
+    "D5Z2": {
+      "positive": false,
+      "negative": true,
+      "data_conflict": false,
+      "value": -1,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D5Z2"
+      ],
+      "reason": "命身福德迁移内日月状态：太阳陷",
+      "blocked_by": []
+    },
+    "D6B1": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D6B1"
+      ],
+      "reason": "食神透干=否、食伤同五行根支2处，偏印透干=否",
+      "blocked_by": []
+    },
+    "D6B2": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D6B2"
+      ],
+      "reason": "官杀透干0个，食伤透而有根=否，印透而有根=是",
+      "blocked_by": []
+    },
+    "D6Z1": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D6Z1"
+      ],
+      "reason": "福德宫（未）星曜：天梁、左辅、右弼；紧绷星0颗（阈值2）",
+      "blocked_by": []
+    },
+    "D6Z2": {
+      "positive": false,
+      "negative": false,
+      "data_conflict": false,
+      "value": 0,
+      "status": "known",
+      "mixed": false,
+      "evidence_ids": [
+        "AUTO-D6Z2"
+      ],
+      "reason": "福德宫化禄/化科无，化忌无",
+      "blocked_by": []
+    }
+  },
+  "dimensions": {
+    "D1": {
+      "score": 3.0,
+      "range": [
+        3.0,
+        3.0
+      ],
+      "known_checks": 4,
+      "total_checks": 4,
+      "status": "complete",
+      "name": "人生性价比",
+      "subtitle": "付出与所得是否匹配",
+      "definition": "付出与所得是否匹配",
+      "check_ids": [
+        "D1B1",
+        "D1B2",
+        "D1Z1",
+        "D1Z2"
+      ],
+      "mixed_checks": [],
+      "systems": {
+        "bazi": {
+          "score": 3.0,
+          "range": [
+            3.0,
+            3.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        },
+        "ziwei": {
+          "score": 3.0,
+          "range": [
+            3.0,
+            3.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        }
+      },
+      "balance_type": "neutral",
+      "opposing_systems": false,
+      "insight_tags": []
+    },
+    "D2": {
+      "score": 3.5,
+      "range": [
+        3.5,
+        3.5
+      ],
+      "known_checks": 4,
+      "total_checks": 4,
+      "status": "complete",
+      "name": "能量不打架",
+      "subtitle": "内在驱动力是否存在冲突",
+      "definition": "内在驱动力是否存在冲突",
+      "check_ids": [
+        "D2B1",
+        "D2B2",
+        "D2Z1",
+        "D2Z2"
+      ],
+      "mixed_checks": [],
+      "systems": {
+        "bazi": {
+          "score": 2.0,
+          "range": [
+            2.0,
+            2.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        },
+        "ziwei": {
+          "score": 5.0,
+          "range": [
+            5.0,
+            5.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        }
+      },
+      "balance_type": "mixed",
+      "opposing_systems": true,
+      "insight_tags": [
+        "双轨反差",
+        "利弊同源"
+      ]
+    },
+    "D3": {
+      "score": 3.0,
+      "range": [
+        3.0,
+        3.0
+      ],
+      "known_checks": 4,
+      "total_checks": 4,
+      "status": "complete",
+      "name": "危机有助力",
+      "subtitle": "是否具备化解困境的条件",
+      "definition": "是否具备化解困境的条件",
+      "check_ids": [
+        "D3B1",
+        "D3B2",
+        "D3Z1",
+        "D3Z2"
+      ],
+      "mixed_checks": [],
+      "systems": {
+        "bazi": {
+          "score": 2.0,
+          "range": [
+            2.0,
+            2.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        },
+        "ziwei": {
+          "score": 4.0,
+          "range": [
+            4.0,
+            4.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        }
+      },
+      "balance_type": "mixed",
+      "opposing_systems": true,
+      "insight_tags": [
+        "双轨反差",
+        "利弊同源"
+      ]
+    },
+    "D4": {
+      "score": 4.0,
+      "range": [
+        4.0,
+        4.0
+      ],
+      "known_checks": 4,
+      "total_checks": 4,
+      "status": "complete",
+      "name": "好运接得住",
+      "subtitle": "能否承载机会、财富与责任",
+      "definition": "能否承载机会、财富与责任",
+      "check_ids": [
+        "D4B1",
+        "D4B2",
+        "D4Z1",
+        "D4Z2"
+      ],
+      "mixed_checks": [],
+      "systems": {
+        "bazi": {
+          "score": 4.0,
+          "range": [
+            4.0,
+            4.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        },
+        "ziwei": {
+          "score": 4.0,
+          "range": [
+            4.0,
+            4.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        }
+      },
+      "balance_type": "positive",
+      "opposing_systems": false,
+      "insight_tags": []
+    },
+    "D5": {
+      "score": 2.0,
+      "range": [
+        2.0,
+        2.0
+      ],
+      "known_checks": 4,
+      "total_checks": 4,
+      "status": "complete",
+      "name": "识别好东西",
+      "subtitle": "能否辨别真正有价值的人和事",
+      "definition": "能否辨别真正有价值的人和事",
+      "check_ids": [
+        "D5B1",
+        "D5B2",
+        "D5Z1",
+        "D5Z2"
+      ],
+      "mixed_checks": [],
+      "systems": {
+        "bazi": {
+          "score": 2.0,
+          "range": [
+            2.0,
+            2.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        },
+        "ziwei": {
+          "score": 2.0,
+          "range": [
+            2.0,
+            2.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        }
+      },
+      "balance_type": "negative",
+      "opposing_systems": false,
+      "insight_tags": []
+    },
+    "D6": {
+      "score": 3.0,
+      "range": [
+        3.0,
+        3.0
+      ],
+      "known_checks": 4,
+      "total_checks": 4,
+      "status": "complete",
+      "name": "生活体验感",
+      "subtitle": "人能否感受到生活的幸福与满足",
+      "definition": "人能否感受到生活的幸福与满足",
+      "check_ids": [
+        "D6B1",
+        "D6B2",
+        "D6Z1",
+        "D6Z2"
+      ],
+      "mixed_checks": [],
+      "systems": {
+        "bazi": {
+          "score": 3.0,
+          "range": [
+            3.0,
+            3.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        },
+        "ziwei": {
+          "score": 3.0,
+          "range": [
+            3.0,
+            3.0
+          ],
+          "known_checks": 2,
+          "total_checks": 2,
+          "status": "complete"
+        }
+      },
+      "balance_type": "neutral",
+      "opposing_systems": false,
+      "insight_tags": []
+    }
+  },
+  "overall": {
+    "status": "complete",
+    "mean_exact": "37/12",
+    "mean_display": "3.1",
+    "range_exact": [
+      "37/12",
+      "37/12"
+    ],
+    "range_display": [
+      "3.1",
+      "3.1"
+    ],
+    "known_checks": 24,
+    "total_checks": 24,
+    "complete_rows": 6,
+    "total_rows": 6,
+    "all_rows_equal": false,
+    "strongest": [
+      "D4"
+    ],
+    "relative_lowest": [
+      "D5"
+    ],
+    "attention_rows": [
+      "D5"
+    ],
+    "opposing_rows": [
+      "D2",
+      "D3"
+    ],
+    "mixed_rows": [
+      "D2",
+      "D3"
+    ]
+  },
+  "reused_evidence": {},
+  "note": "自定义命理解读计分；资料范围不是统计置信区间，覆盖率不是预测准确率。",
+  "subject_meta": {
+    "display_name": "虚构演示人物",
+    "gender_cn": "男",
+    "masked_meta_line": "虚构演示人物 · 辛亥日主 · 巨门坐命",
+    "full_meta_line": "2001-06-16 23:26 · 男 · 北京",
+    "pillars": {
+      "year": "辛巳",
+      "month": "甲午",
+      "day": "辛亥",
+      "time": "戊子"
+    },
+    "mingong_main_stars": [
+      "巨门"
+    ],
+    "shengong_gong": "命宫",
+    "wuxingju": "水二局",
+    "boundary_flags": [
+      "late_zi_hour",
+      "lunar_leap_month"
+    ],
+    "chart_notes": [
+      "出生地『北京』匹配『北京』（东经 116.41°）",
+      "已按经度116.41做真太阳时近似校正（-14分钟，未含均时差）",
+      "23:00-23:59 为晚子时：日柱与农历日按次日，年柱/月柱仍按真实出生时刻定节气",
+      "农历闰月出生，排盘按当月处理，流派间有差异"
+    ],
+    "current_dayun": {
+      "ganzhi": "辛卯",
+      "start_age": 25,
+      "start_year": 2025
+    },
+    "current_daxian": {
+      "ages": "22-31",
+      "gong": "夫妻",
+      "branch": "卯"
+    },
+    "liunian_ganzhi": "丙午",
+    "bazi_profile_hint": {
+      "non_binding_hint": true,
+      "day_master": "辛金",
+      "month_branch": "午",
+      "de_ling": false,
+      "de_di": true,
+      "de_shi": true,
+      "support_branches": [
+        "year",
+        "month"
+      ],
+      "support_stems": [
+        "year",
+        "time"
+      ],
+      "rough_strength": "偏旺",
+      "seasonal_tiaohou": "夏生喜水润局",
+      "note": "仅供读盘定喜用参考；若扶抑与调候/从格存在未决分歧，请勿传 --favorable，保留 D4 区间。"
+    }
+  }
+}

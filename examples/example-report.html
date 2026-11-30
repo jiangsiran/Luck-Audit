@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好命审计报告 · 匿名报告</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #FAFAF9; color: #2C2C2A;
+    font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 14px; line-height: 1.8; -webkit-font-smoothing: antialiased;
+  }
+  .page { max-width: 640px; margin: 0 auto; padding: 44px 20px 64px; }
+  .top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .kicker { font-size: 12px; color: #888780; letter-spacing: 2px; font-weight: 500; }
+  .seal-badge {
+    font-size: 11px; color: #D85A30; border: 1px solid #D85A30;
+    padding: 2px 8px; border-radius: 4px; background: #FFFFFF; font-weight: 500;
+  }
+  h1 { font-size: 24px; font-weight: 500; margin: 10px 0 6px; letter-spacing: 0.5px; }
+  .meta-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .meta { font-size: 12px; color: #888780; }
+  .privacy-btn {
+    font-size: 11px; color: #5F5E5A; background: #FFFFFF; border: 1px solid #E8E6E0;
+    border-radius: 6px; padding: 3px 9px; cursor: pointer; font-family: inherit;
+  }
+  .privacy-btn:hover { border-color: #B4B2A9; color: #2C2C2A; }
+  .section { margin-top: 44px; }
+  .section + .section { border-top: 1px solid #E8E6E0; padding-top: 44px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  h2 { font-size: 15px; font-weight: 500; color: #2C2C2A; }
+  .scale-hint { font-size: 11.5px; color: #888780; }
+  .hero-card {
+    background: #FFFFFF; border: 1px solid #E8E6E0; border-radius: 12px;
+    padding: 24px 22px 20px; margin-top: 26px;
+  }
+  .curve-label {
+    display: inline-block; font-size: 12px; color: #D85A30; font-weight: 500;
+    margin-bottom: 8px; letter-spacing: 0.5px;
+  }
+  .verdict { font-size: 16px; line-height: 1.9; color: #2C2C2A; }
+  .verdict em { color: #D85A30; font-style: normal; font-weight: 500; }
+  .avg { font-size: 12px; color: #888780; margin-top: 12px; padding-top: 12px; border-top: 1px solid #F2F0EB; }
+  .avg strong { color: #D85A30; font-weight: 500; font-size: 14px; }
+  /* 六维审计图卡片（内嵌各维名称、核心释义、基准线与判语） */
+  .audit-chart-card {
+    background: #FFFFFF; border: 1px solid #E8E6E0; border-radius: 12px;
+    padding: 8px 20px;
+  }
+  .audit-row { padding: 14px 0; }
+  .audit-row + .audit-row { border-top: 1px solid #F2F0EB; }
+  .audit-row-top {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px; flex-wrap: wrap;
+  }
+  .audit-label-group { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .bar-name { font-size: 14px; font-weight: 500; color: #2C2C2A; }
+  .bar-def { font-size: 12px; color: #888780; }
+  .audit-score-group { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .bar-track {
+    width: 100%; height: 9px; background: #EAE8E1;
+    border-radius: 4.5px; overflow: hidden; position: relative;
+  }
+  .bar-fill { height: 100%; border-radius: 4.5px; background: #444441; }
+  .bar-fill.top { background: #D85A30; }
+  .bar-fill.low { background: #B4B2A9; }
+  .bar-range {
+    position: absolute; top: 0; height: 100%; border-radius: 4.5px;
+    background: #D5D3CB; border: 1px dashed #888780;
+  }
+  .bar-mid-tick {
+    position: absolute; left: 60%; top: 0; bottom: 0; width: 1.5px;
+    background: rgba(250, 250, 249, 0.92); pointer-events: none;
+  }
+  .bar-score { font-weight: 600; font-size: 14px; color: #2C2C2A; min-width: 2.2em; text-align: right; }
+  .chart-note { font-size: 12px; color: #5F5E5A; margin-top: 6px; }
+  .pill {
+    font-size: 11px; color: #5F5E5A; background: #F2F0EB;
+    padding: 1px 6px; border-radius: 4px; line-height: 1.5;
+  }
+  .pill-accent { color: #D85A30; background: #FDF3EF; font-weight: 500; }
+  .dim { margin: 30px 0; }
+  .dim:first-of-type { margin-top: 6px; }
+  .dim-title { font-size: 15px; font-weight: 500; color: #2C2C2A; }
+  .dim-sc { color: #D85A30; font-weight: 500; }
+  .dim-title .sub { color: #888780; font-weight: 400; font-size: 13px; }
+  .dim-body { margin-top: 8px; color: #5F5E5A; text-align: justify; }
+  .workpaper {
+    margin-top: 10px; border: 1px solid #ECEAE4; border-radius: 8px;
+    padding: 8px 12px; background: #FFFFFF; font-size: 12px;
+  }
+  .workpaper summary { cursor: pointer; color: #888780; font-size: 12px; user-select: none; }
+  .wp-list { margin-top: 8px; border-top: 1px solid #F2F0EB; padding-top: 6px; }
+  .wp-item { display: flex; gap: 8px; align-items: baseline; margin: 5px 0; color: #5F5E5A; line-height: 1.6; }
+  .wp-id { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: #888780; width: 3.4em; flex-shrink: 0; }
+  .wp-badge { font-size: 11px; padding: 0 5px; border-radius: 3px; flex-shrink: 0; background: #F2F0EB; color: #5F5E5A; }
+  .wp-pos { color: #2C2C2A; font-weight: 500; }
+  .wp-neg { color: #888780; }
+  .wp-mix { color: #D85A30; }
+  .wp-unk { color: #888780; border: 1px dashed #C8C6BE; background: transparent; }
+  .advice-list { counter-reset: n; margin-top: 12px; }
+  .advice { margin: 14px 0; padding-left: 1.8em; position: relative; color: #5F5E5A; }
+  .advice strong { color: #2C2C2A; font-weight: 500; }
+  .advice::before {
+    content: counter(n); counter-increment: n;
+    position: absolute; left: 0; top: 0; color: #D85A30; font-weight: 500;
+  }
+  .glossary-box { border: 1px solid #E8E6E0; border-radius: 8px; padding: 12px 16px; background: #FFFFFF; }
+  .glossary-box summary { cursor: pointer; font-weight: 500; color: #2C2C2A; }
+  .glossary { margin-top: 10px; border-top: 1px solid #F2F0EB; padding-top: 8px; }
+  .glossary div { margin: 8px 0; color: #5F5E5A; font-size: 13px; }
+  .glossary b { color: #2C2C2A; font-weight: 500; }
+  .foot { font-size: 12px; color: #888780; line-height: 1.75; }
+  @media print { .privacy-btn { display: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="top-row">
+    <span class="kicker">LUCK AUDIT · 好命审计</span>
+    <span class="seal-badge">初审回执 · 离线排盘口径</span>
+  </div>
+  <h1>好命审计报告</h1>
+  <div class="meta-bar">
+    <div class="meta">基于《什么叫命好》六维评估体系 · <span id="subjectMeta">匿名报告 · 公开版</span> · 生成于 2026-11-30</div>
+    
+  </div>
+
+  <div class="hero-card">
+    <div class="curve-label">曲线形态 · 规则演示</div>
+    <p class="verdict">这是一个<em>虚构人物</em>的规则演示。先看每维判定，再理解区间与证据；分数不代表人的价值，也不预测现实结果。</p>
+    <p class="avg">六维等权均分 <strong>3.1</strong> / 5.0 · 已核 24/24 项 · 规则 v2.3.0 · 审计日期 2026-11-30</p>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <h2>六维审计图</h2>
+      <span class="scale-hint">5 分制 · 刻度线为 3.0 中性基准</span>
+    </div>
+    <div class="audit-chart-card">
+      <div class="audit-row">
+        <div class="audit-row-top">
+          <div class="audit-label-group">
+            <span class="bar-name">人生性价比</span>
+            <span class="bar-def">付出与所得是否匹配</span>
+          </div>
+          <div class="audit-score-group">
+            
+            <span class="bar-score">3.0</span>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:60.0%"></div><span class="bar-mid-tick" title="3.0 中性基准"></span></div>
+        <div class="chart-note">观察付出与回报的规则</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-row-top">
+          <div class="audit-label-group">
+            <span class="bar-name">能量不打架</span>
+            <span class="bar-def">内在驱动力是否存在冲突</span>
+          </div>
+          <div class="audit-score-group">
+            <span class="pill">双轨反差</span>
+            <span class="bar-score">3.5</span>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:70.0%"></div><span class="bar-mid-tick" title="3.0 中性基准"></span></div>
+        <div class="chart-note">把配合与冲突分开看</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-row-top">
+          <div class="audit-label-group">
+            <span class="bar-name">危机有助力</span>
+            <span class="bar-def">是否具备化解困境的条件</span>
+          </div>
+          <div class="audit-score-group">
+            <span class="pill">双轨反差</span>
+            <span class="bar-score">3.0</span>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:60.0%"></div><span class="bar-mid-tick" title="3.0 中性基准"></span></div>
+        <div class="chart-note">支持条件可以逐项追溯</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-row-top">
+          <div class="audit-label-group">
+            <span class="bar-name">好运接得住</span>
+            <span class="bar-def">能否承载机会、财富与责任</span>
+          </div>
+          <div class="audit-score-group">
+            <span class="pill pill-accent">强项</span>
+            <span class="bar-score">4.0</span>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill top" style="width:80.0%"></div><span class="bar-mid-tick" title="3.0 中性基准"></span></div>
+        <div class="chart-note">承载条件不等于财富</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-row-top">
+          <div class="audit-label-group">
+            <span class="bar-name">识别好东西</span>
+            <span class="bar-def">能否辨别真正有价值的人和事</span>
+          </div>
+          <div class="audit-score-group">
+            <span class="pill">需留意</span>
+            <span class="bar-score">2.0</span>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill low" style="width:40.0%"></div><span class="bar-mid-tick" title="3.0 中性基准"></span></div>
+        <div class="chart-note">判断力要靠现实检验</div>
+      </div>
+      <div class="audit-row">
+        <div class="audit-row-top">
+          <div class="audit-label-group">
+            <span class="bar-name">生活体验感</span>
+            <span class="bar-def">人能否感受到生活的幸福与满足</span>
+          </div>
+          <div class="audit-score-group">
+            
+            <span class="bar-score">3.0</span>
+          </div>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:60.0%"></div><span class="bar-mid-tick" title="3.0 中性基准"></span></div>
+        <div class="chart-note">体验感由本人来描述</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-head">
+      <h2>逐维深度解读</h2>
+    </div>
+    <div class="dim">
+      <div class="dim-title">人生性价比 · <span class="dim-sc">3.0</span> <span class="sub">—— 付出与所得是否匹配</span></div>
+      <p class="dim-body">本维度合并季节补给、压力缓冲以及命财官迁的支持条件。图上的分数只表示这四项传统符号在当前规则中的净贡献。现实里付出是否值得，还需要看工作安排、资源条件和实际回报，不能由生日推定。</p>
+      <details class="workpaper">
+        <summary>查看审计底稿（八字子分 3.0 · 紫微子分 3.0）</summary>
+        <div class="wp-list">
+          <div class="wp-item"><span class="wp-id">D1B1</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D1B2</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D1Z1</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D1Z2</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="dim">
+      <div class="dim-title">能量不打架 · <span class="dim-sc">3.5</span> <span class="sub">—— 内在驱动力是否存在冲突</span></div>
+      <p class="dim-body">本维度同时保留配合项与冲突项。两者抵消得到的中性分，与完全没有触发条件的中性分，含义并不相同；底稿会保留这种区别。这是一种整理规则的方式，不是心理诊断，也不能据此判断一个人的性格。</p>
+      <details class="workpaper">
+        <summary>查看审计底稿（八字子分 2.0 · 紫微子分 5.0）</summary>
+        <div class="wp-list">
+          <div class="wp-item"><span class="wp-id">D2B1</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D2B2</span><span class="wp-badge wp-neg">-1 负向</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D2Z1</span><span class="wp-badge wp-pos">+1 正向</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D2Z2</span><span class="wp-badge wp-pos">+1 正向</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="dim">
+      <div class="dim-title">危机有助力 · <span class="dim-sc">3.0</span> <span class="sub">—— 是否具备化解困境的条件</span></div>
+      <p class="dim-body">本维度检查规则中的化解和外援条件。即使触发了正向项，也不意味着现实中一定有人提供帮助。更有用的现实对照是列出自己已经拥有的技能、可信赖的人以及可以求助的资源，并核实这些支持是否可用。</p>
+      <details class="workpaper">
+        <summary>查看审计底稿（八字子分 2.0 · 紫微子分 4.0）</summary>
+        <div class="wp-list">
+          <div class="wp-item"><span class="wp-id">D3B1</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D3B2</span><span class="wp-badge wp-neg">-1 负向</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D3Z1</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D3Z2</span><span class="wp-badge wp-pos">+1 正向</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="dim">
+      <div class="dim-title">好运接得住 · <span class="dim-sc">4.0</span> <span class="sub">—— 能否承载机会、财富与责任</span></div>
+      <p class="dim-body">本维度使用日主根支和命身宫位的规则整理承载条件。它不能算出收入、资产或未来机会数量。阅读时可以把它当作一个反思提示：当前承担了多少责任，时间与资源是否足够，哪些事情需要协作或降低负荷。</p>
+      <details class="workpaper">
+        <summary>查看审计底稿（八字子分 4.0 · 紫微子分 4.0）</summary>
+        <div class="wp-list">
+          <div class="wp-item"><span class="wp-id">D4B1</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D4B2</span><span class="wp-badge wp-pos">+1 正向</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D4Z1</span><span class="wp-badge wp-pos">+1 正向</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D4Z2</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="dim">
+      <div class="dim-title">识别好东西 · <span class="dim-sc">2.0</span> <span class="sub">—— 能否辨别真正有价值的人和事</span></div>
+      <p class="dim-body">本维度把输出、表达及相关星曜条件放在同一张表里，便于检查解释是否来自明确规则。它不是审美或识人能力测验。真正重要的选择仍需要查证事实、听取不同意见，并用实际结果修正自己的判断。</p>
+      <details class="workpaper">
+        <summary>查看审计底稿（八字子分 2.0 · 紫微子分 2.0）</summary>
+        <div class="wp-list">
+          <div class="wp-item"><span class="wp-id">D5B1</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D5B2</span><span class="wp-badge wp-neg">-1 负向</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D5Z1</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D5Z2</span><span class="wp-badge wp-neg">-1 负向</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+        </div>
+      </details>
+    </div>
+    <div class="dim">
+      <div class="dim-title">生活体验感 · <span class="dim-sc">3.0</span> <span class="sub">—— 人能否感受到生活的幸福与满足</span></div>
+      <p class="dim-body">本维度呈现本项目关于日常体验的符号约定。分数不能代替本人对生活的感受，也不能衡量幸福。若现实体验与解读不同，应以现实反馈为准，撤回不合适的叙述，并考虑作息、关系和环境等可以观察的因素。</p>
+      <details class="workpaper">
+        <summary>查看审计底稿（八字子分 3.0 · 紫微子分 3.0）</summary>
+        <div class="wp-list">
+          <div class="wp-item"><span class="wp-id">D6B1</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D6B2</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D6Z1</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+          <div class="wp-item"><span class="wp-id">D6Z2</span><span class="wp-badge wp-neu">0 中性</span><span class="wp-reason">公开版仅展示判定结果；原始证据与推导细节保留在本地私人底稿。</span></div>
+        </div>
+      </details>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>当下可以做点什么</h2>
+    <div class="advice-list">
+      <p class="advice"><strong>任选一个维度，记录一条支持与一条反例。</strong>用真实经历检查文字是否适用，避免把宽泛描述当作事实。</p>
+      <p class="advice"><strong>分享前检查正文与文件名。</strong>公开模式减少身份元数据，但任意手写文字仍可能留下个人线索。</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <details class="glossary-box">
+      <summary>报告里提到的词，都是什么意思？</summary>
+      <div class="glossary">
+        <div><b>观察项</b>：预先定义的一条规则条件，取正向、负向、中性或未知。</div>
+        <div><b>理论区间</b>：缺失项取允许的最小与最大值后得到的范围，不是统计置信区间。</div>
+      </div>
+    </details>
+  </div>
+  <div class="section foot">
+    <p>传统文化探索声明：本项目的规则计分未经科学验证，不是人格测评，也不预测任何人生结果。排盘与核验说明：此页面使用虚构输入与演示文案；传统文化探索没有经科学验证的预测效力；十四主星庙旺数据表固定为 iztro 2.6.2，计分权重与阈值沿用本项目规则。报告使用离线计分与输入文案生成，不用于医疗、投资、法律、婚恋等重大决策。</p>
+  </div>
+</div>
+
+</body>
+</html>

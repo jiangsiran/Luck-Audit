@@ -1,0 +1,14 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="好命审计 Luck Audit">
+  <title>好命审计 Luck Audit</title>
+  <rect x="6" y="6" width="52" height="52" rx="12" fill="#2C2C2A"/>
+  <rect x="8.5" y="8.5" width="47" height="47" rx="9.5" stroke="#444441" stroke-width="1"/>
+  <!-- 六条审计刻度条对应六维：暖白审计纸 + 朱砂橙招牌强项 -->
+  <rect x="15" y="15" width="24" height="3" rx="1.5" fill="#FAFAF9"/>
+  <rect x="15" y="21.5" width="19" height="3" rx="1.5" fill="#B4B2A9"/>
+  <rect x="15" y="28" width="34" height="3.5" rx="1.75" fill="#D85A30"/>
+  <rect x="15" y="35" width="28" height="3" rx="1.5" fill="#FAFAF9"/>
+  <rect x="15" y="41.5" width="31" height="3" rx="1.5" fill="#FAFAF9"/>
+  <rect x="15" y="48" width="22" height="3" rx="1.5" fill="#888780"/>
+  <!-- 右上角审计朱砂印点 -->
+  <circle cx="46.5" cy="16.5" r="2.8" fill="#D85A30"/>
+</svg>

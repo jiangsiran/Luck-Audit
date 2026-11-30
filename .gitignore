@@ -1,0 +1,40 @@
+# Runtime environments and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+
+# Birth data, evidence, narrative drafts and generated reports are private.
+output/
+outputs/
+private/
+reports/
+*.json
+*.jsonl
+*.html
+*.svg
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.zip
+*.log
+
+# Only these reviewed, fictional artifacts belong in the repository.
+!luckaudit/assets/icon.svg
+!luckaudit/tests/fixtures/iztro-reference.json
+!luckaudit/tests/fixtures/iztro-differences.json
+!luckaudit/tests/fixtures/brightness-source.json
+!examples/example-input.json
+!examples/example-narrative.json
+!examples/example-score.json
+!examples/example-report.html
+!examples/example-card.svg

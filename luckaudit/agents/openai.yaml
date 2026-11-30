@@ -1,0 +1,13 @@
+interface:
+  display_name: 好命审计
+  short_description: 六维二十四项命盘审计：涵盖人生性价比、能量不打架、危机有助力、好运接得住、识别好东西与生活体验感
+  default_prompt: 我想做一次好命审计，请告诉我需要提供哪些出生信息或截图即可开审。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

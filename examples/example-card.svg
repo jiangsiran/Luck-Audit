@@ -1,0 +1,110 @@
+<svg viewBox="0 0 740 496" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>匿名报告 · 公开版 · 好命审计图</title>
+  <desc>基于《什么叫命好》六维审计标准 · 曲线形态：规则演示 · 已核 24/24 项 · v2.3.0 (2026-11-30)</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#888780"/>
+    </marker>
+    <style>
+      .card-bg { fill: #FAFAF9; stroke: #E8E6E0; stroke-width: 1; }
+      .kicker { font: 500 11px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #888780; letter-spacing: 1.5px; }
+      .th { font: 500 17px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2C2C2A; }
+      .ts { font: 400 12px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5F5E5A; }
+      .col-hd { font: 500 11px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #888780; }
+      .dim-name { font: 500 14px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2C2C2A; }
+      .dim-def { font: 400 11.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #888780; }
+      .sc-std { font: 500 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #2C2C2A; }
+      .sc-top { font: 500 13px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #D85A30; }
+      .dim-note { font: 400 11.5px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #5F5E5A; }
+      .seal { font: 500 11px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #D85A30; }
+      .mean-lbl { font: 400 11px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #888780; }
+      .mean-val { font: 600 20px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #D85A30; }
+      .foot { font: 400 11px -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #888780; }
+    </style>
+  </defs>
+  <rect x="4" y="4" width="732" height="488" rx="12" class="card-bg"/>
+
+  <!-- 顶部标题与签章区 -->
+  <text x="36" y="30" class="kicker">LUCK AUDIT · 好命审计图</text>
+  <text x="36" y="55" class="th">匿名报告 · 公开版</text>
+  <text x="36" y="76" class="ts">基于《什么叫命好》六维审计标准 · 曲线形态：规则演示 · 已核 24/24 项 · v2.3.0 (2026-11-30)</text>
+
+  <rect x="556" y="18" width="148" height="22" rx="4" fill="#FFFFFF" stroke="#D85A30" stroke-width="0.8"/>
+  <text x="630" y="33" text-anchor="middle" class="seal">初审回执 · 离线排盘口径</text>
+  <text x="704" y="60" text-anchor="end" class="mean-val">3.1<tspan class="mean-lbl"> / 5.0 六维均分</tspan></text>
+
+  <line x1="36" y1="92" x2="704" y2="92" stroke="#E8E6E0" stroke-width="1"/>
+
+  <!-- 表头说明与刻度标尺 -->
+  <text x="36" y="112" class="col-hd">审计维度 · 核心释义</text>
+  <text x="248" y="112" class="col-hd">0</text>
+  <text x="380.0" y="112" text-anchor="middle" class="col-hd">3.0 基准</text>
+  <text x="468" y="112" text-anchor="end" class="col-hd">5.0</text>
+  <text x="486" y="112" class="col-hd">得分 · 审计结论</text>
+
+  <!-- 贯穿式 3.0 基准参考虚线 -->
+  <line x1="380.0" y1="118" x2="380.0" y2="446" stroke="#DFDDD6" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <g>
+    <text x="36" y="141" class="dim-name">人生性价比</text>
+    <text x="36" y="159" class="dim-def">付出与所得是否匹配</text>
+    <rect x="248" y="140" width="220" height="10" rx="5" fill="#E8E6E0"/>
+    <rect x="248" y="140" width="132.0" height="10" rx="5" fill="#444441"/>
+    <line x1="380.0" y1="138" x2="380.0" y2="152" stroke="#FAFAF9" stroke-width="1.2"/>
+    <text x="486" y="141" class="sc-std">3.0</text>
+    <text x="486" y="159" class="dim-note">观察付出与回报的规则</text>
+    <line x1="36" y1="173" x2="704" y2="173" stroke="#F0EEE8" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="36" y="195" class="dim-name">能量不打架</text>
+    <text x="36" y="213" class="dim-def">内在驱动力是否存在冲突</text>
+    <rect x="248" y="194" width="220" height="10" rx="5" fill="#E8E6E0"/>
+    <rect x="248" y="194" width="154.0" height="10" rx="5" fill="#444441"/>
+    <line x1="380.0" y1="192" x2="380.0" y2="206" stroke="#FAFAF9" stroke-width="1.2"/>
+    <text x="486" y="195" class="sc-std">3.5 · 双轨反差</text>
+    <text x="486" y="213" class="dim-note">把配合与冲突分开看</text>
+    <line x1="36" y1="227" x2="704" y2="227" stroke="#F0EEE8" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="36" y="249" class="dim-name">危机有助力</text>
+    <text x="36" y="267" class="dim-def">是否具备化解困境的条件</text>
+    <rect x="248" y="248" width="220" height="10" rx="5" fill="#E8E6E0"/>
+    <rect x="248" y="248" width="132.0" height="10" rx="5" fill="#444441"/>
+    <line x1="380.0" y1="246" x2="380.0" y2="260" stroke="#FAFAF9" stroke-width="1.2"/>
+    <text x="486" y="249" class="sc-std">3.0 · 双轨反差</text>
+    <text x="486" y="267" class="dim-note">支持条件可以逐项追溯</text>
+    <line x1="36" y1="281" x2="704" y2="281" stroke="#F0EEE8" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="36" y="303" class="dim-name">好运接得住</text>
+    <text x="36" y="321" class="dim-def">能否承载机会、财富与责任</text>
+    <rect x="248" y="302" width="220" height="10" rx="5" fill="#E8E6E0"/>
+    <rect x="248" y="302" width="176.0" height="10" rx="5" fill="#D85A30"/>
+    <line x1="380.0" y1="300" x2="380.0" y2="314" stroke="#FAFAF9" stroke-width="1.2"/>
+    <text x="486" y="303" class="sc-top">4.0 · 强项</text>
+    <text x="486" y="321" class="dim-note">承载条件不等于财富</text>
+    <line x1="36" y1="335" x2="704" y2="335" stroke="#F0EEE8" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="36" y="357" class="dim-name">识别好东西</text>
+    <text x="36" y="375" class="dim-def">能否辨别真正有价值的人和事</text>
+    <rect x="248" y="356" width="220" height="10" rx="5" fill="#E8E6E0"/>
+    <rect x="248" y="356" width="88.0" height="10" rx="5" fill="#B4B2A9"/>
+    <line x1="380.0" y1="354" x2="380.0" y2="368" stroke="#FAFAF9" stroke-width="1.2"/>
+    <text x="486" y="357" class="sc-std">2.0 · 需留意</text>
+    <text x="486" y="375" class="dim-note">判断力要靠现实检验</text>
+    <line x1="36" y1="389" x2="704" y2="389" stroke="#F0EEE8" stroke-width="1"/>
+  </g>
+  <g>
+    <text x="36" y="411" class="dim-name">生活体验感</text>
+    <text x="36" y="429" class="dim-def">人能否感受到生活的幸福与满足</text>
+    <rect x="248" y="410" width="220" height="10" rx="5" fill="#E8E6E0"/>
+    <rect x="248" y="410" width="132.0" height="10" rx="5" fill="#444441"/>
+    <line x1="380.0" y1="408" x2="380.0" y2="422" stroke="#FAFAF9" stroke-width="1.2"/>
+    <text x="486" y="411" class="sc-std">3.0</text>
+    <text x="486" y="429" class="dim-note">体验感由本人来描述</text>
+  </g>
+
+  <line x1="36" y1="454" x2="704" y2="454" stroke="#E8E6E0" stroke-width="1"/>
+  <text x="36" y="475" class="foot">传统文化探索 · 24 项规则计分未经科学验证，不预测人生结果，不用于重大决策</text>
+</svg>
