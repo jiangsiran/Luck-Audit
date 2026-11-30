@@ -6,7 +6,7 @@
 
 [![自动测试](https://github.com/jiangsiran/Luck-Audit/actions/workflows/tests.yml/badge.svg)](https://github.com/jiangsiran/Luck-Audit/actions/workflows/tests.yml)
 
-好命审计是一套离线 Agent Skill：用八字与紫微的传统符号做文化探索，由 Python 计算分数，再由 Agent 组织白话说明。未知项展示区间，双源核验记录不齐时不能签发终审。
+好命审计是一套离线 Agent Skill：用八字与紫微的传统符号做文化探索，由 Python 计算分数，再由 Agent 组织白话说明。
 
 ![虚构人物公开演示卡](examples/example-card.svg)
 
