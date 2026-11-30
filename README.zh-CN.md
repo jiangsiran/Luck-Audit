@@ -78,7 +78,7 @@ python luckaudit/tests/run_tests.py
 python -m compileall -q luckaudit/scripts luckaudit/tests
 ```
 
-已配置 Windows、macOS、Linux 的 GitHub Actions；实际执行过的平台以验证记录为准。
+Windows、macOS、Linux 的 Python 3.9 与 3.12 组合均已有 GitHub Actions 实跑通过记录，包括每次82项测试及演示生成。Linux CI 固定为 Ubuntu 22.04，以兼容 Python 3.9。具体任务链接和首次环境修复见[验证记录](VALIDATION.md)，徽章显示当前运行状态。
 
 [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [资料来源与依赖许可](THIRD_PARTY_NOTICES.md)
 

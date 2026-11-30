@@ -12,6 +12,7 @@ Release preparation based on the six-dimension, **24-check** v2.2.0 archive.
 - Corrected the swapped Tian Kui / Tian Yue positions for Xin years to 午 / 寅, following the same upstream implementation. Their combined counting in this rubric means this correction does not change scores.
 - Expanded reference comparison to 128 fictional cases under aligned calendar settings. Added independent Hong Kong Observatory solar-term boundary checks and recorded the reference's date-level Lichun difference.
 - Verified all 82 tests on Windows / Python 3.9.25 and 3.12.14. Installation helpers use UTF-8 mode to avoid older pip encoding failures in Chinese paths.
+- Published to `jiangsiran/Luck-Audit`; hosted checks also passed across Windows, macOS and Linux with Python 3.9/3.12. Pinned Linux CI to Ubuntu 22.04 after the initial `ubuntu-latest` image (26.04) could not install Python 3.9. Completed job links are in [VALIDATION.md](VALIDATION.md).
 - Exact dependency-version checks, public-export and seal regressions, documented independent reference comparisons.
 - MIT license, English/Chinese README, privacy and contribution documents, fictional runnable demo and a CI matrix.
 

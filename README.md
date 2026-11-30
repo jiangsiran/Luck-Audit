@@ -81,7 +81,7 @@ python luckaudit/tests/run_tests.py
 python -m compileall -q luckaudit/scripts luckaudit/tests
 ```
 
-Use your virtual environment's Python. GitHub Actions is configured for Windows, macOS and Linux with Python 3.9 and 3.12. A configured matrix is not proof of successful hosted runs; see [VALIDATION.md](VALIDATION.md) for actual verification.
+Use your virtual environment's Python. Hosted checks have passed on Windows, macOS and Linux with Python 3.9 and 3.12, including all 82 tests and demo generation. Linux CI is pinned to Ubuntu 22.04 for Python 3.9 availability. See [VALIDATION.md](VALIDATION.md) for the exact completed jobs and the initial runner-compatibility fix; the badge links to current runs.
 
 [Contributing](CONTRIBUTING.md) · [Changes in 2.3.0](CHANGELOG.md) · [Sources and third-party notices](THIRD_PARTY_NOTICES.md)
 

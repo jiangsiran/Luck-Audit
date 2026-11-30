@@ -19,7 +19,24 @@ The demo writes score JSON, public HTML and SVG, and works from an unrelated cur
 
 HTML/SVG generation and source-level privacy checks passed. **Browser visual acceptance is not complete**: the in-app browser timed out against the local HTTP preview, and its security policy rejected access to `file://`. No browser security settings were changed or bypassed. Actual mobile/WeChat display has not been verified.
 
-GitHub Actions has a 3-OS × 2-Python matrix. At the prepublication audit, **macOS/Linux execution remained unverified**; Python 3.9 and 3.12 execution was verified locally on Windows. Publication checks will be recorded below after the hosted workflow finishes.
+GitHub Actions has a 3-OS × 2-Python matrix. At the prepublication audit, macOS/Linux execution remained unverified. Hosted execution has now passed for every combination, as documented below.
+
+## GitHub publication checks — 2026-11-30
+
+The 53 reviewed files were uploaded to [jiangsiran/Luck-Audit](https://github.com/jiangsiran/Luck-Audit), with the remote Git blob hashes checked against local file bytes. The original private archive, local environments and validation scratch files were excluded. GitHub recognizes the MIT license; English/Chinese READMEs, fictional examples and the workflow are present.
+
+The initial hosted run exposed an environment issue: `ubuntu-latest` resolved to Ubuntu 26.04, for which `setup-python` could not find Python 3.9. Tests did not start in that job. The workflow was corrected to `ubuntu-22.04`; application code was unchanged. The following completed jobs cover all six combinations; macOS/Python 3.9 is cited from the initial run, and the other five from the corrected run.
+
+| Hosted environment | Completed evidence |
+|---|---|
+| Ubuntu 22.04 / Python 3.9 | [Passed: 82 tests, compilation and demo](https://github.com/jiangsiran/Luck-Audit/actions/runs/46433409672/job/141898864749) |
+| Ubuntu 22.04 / Python 3.12 | [Passed: 82 tests, compilation and demo](https://github.com/jiangsiran/Luck-Audit/actions/runs/46433409672/job/141898864759) |
+| Windows / Python 3.9 | [Passed: 82 tests, compilation and demo](https://github.com/jiangsiran/Luck-Audit/actions/runs/46433409672/job/141898864757) |
+| Windows / Python 3.12 | [Passed: 82 tests, compilation and demo](https://github.com/jiangsiran/Luck-Audit/actions/runs/46433409672/job/141898864923) |
+| macOS / Python 3.9 | [Passed: 82 tests, compilation and demo](https://github.com/jiangsiran/Luck-Audit/actions/runs/46433129449/job/141897887160) |
+| macOS / Python 3.12 | [Passed: 82 tests, compilation and demo](https://github.com/jiangsiran/Luck-Audit/actions/runs/46433409672/job/141898864947) |
+
+The application files in the initial and corrected runs are identical; the intervening change only pins the Linux runner. These are completed execution records, separate from browser/mobile visual acceptance. The [workflow page](https://github.com/jiangsiran/Luck-Audit/actions/workflows/tests.yml) shows live status for subsequent runs.
 
 ## Independent chart comparison
 
@@ -51,8 +68,8 @@ The comparison is not comprehensive calibration. It does not certify every date,
 | Full automated regression | Done locally; 82 tests on each of Python 3.9 and 3.12 |
 | MIT License | Included, with both upstream notices in repository and standalone Skill |
 | English/Chinese README | Included |
-| GitHub Actions | Configured; hosted execution pending publication |
+| GitHub Actions | All six platform/Python combinations have completed passing jobs; links above |
 | Fictional public demo | Complete JSON/HTML/SVG and runnable input; visual acceptance pending |
 | Fresh install and successful report | Verified on Windows; UTF-8 install commands documented |
 
-**Prepublication disposition:** a reviewable v2.3.0 release candidate was packaged. Broad independent chart accuracy and browser/mobile visual acceptance are not claimed complete. The owner subsequently authorized upload to the existing public repository [jiangsiran/Luck-Audit](https://github.com/jiangsiran/Luck-Audit); hosted execution is pending this initial publication.
+**Publication disposition:** v2.3.0 source is public with MIT licensing, complete examples and documented hosted execution. Broad independent chart accuracy and browser/mobile visual acceptance are not claimed complete. No GitHub Release object or hosted report site was created.
